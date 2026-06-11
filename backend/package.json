@@ -1,0 +1,13 @@
+{
+  "name": "agroai-flask-backend",
+  "version": "1.0.0",
+  "description": "Flask backend for AgroAI",
+  "main": "app.py",
+  "scripts": {
+    "dev": ".venv\\Scripts\\python app.py",
+    "start": ".venv\\Scripts\\python app.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
