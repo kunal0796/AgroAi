@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useGoogleLogin } from '@react-oauth/google';
+
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+
 /* DATA */
 const LANGS = {
   en: { label:"English", flag:"\u{1F1EC}\u{1F1E7}", nav:{home:"Home",about:"About",features:"Features",dashboard:"Dashboard",weather:"Weather",contact:"Contact"}, hero:{tag:"AI-Powered Agriculture Platform",h1:"Farm smarter.",h2:"Grow fearless.",sub:"AgroAI fuses satellite intelligence & real-time AI to give every farmer a precision agronomist in their pocket.",cta:"Start Free Trial",demo:"Watch Demo"}, chat:{ph:"Ask AgroAI anything...",send:"Send",title:"AgroAI Assistant",sub:"Powered by Agricultural AI"}, voice:{tap:"Tap to speak",listening:"Listening...",title:"Voice Assistant"}, onboard: { title:"Complete Profile", sub:"Tell us about your farm", fName:"Full Name", farmName:"Farm Name", acres:"Total Acres", crop:"Primary Crop", soil:"Soil Type", loc:"Location", btn:"Save Profile & Start" }, dash: { title:"Farm Command Center", live:"Live Dashboard", kpi1:"Avg Health", kpi2:"Water Used", kpi3:"Full Field Details", ai:"AI Alerts", map:"Satellite Field Map", table:"Field Overview", act:"Action" }, wea: { title:"Weather Intelligence", live:"Hyperlocal Forecast", cur:"Current Conditions", day:"Detailed Analysis", adv:"AI Farm Advisory" }, feat: { title:"Platform", head:"Every tool your farm needs", core:"Core Capabilities" }, abt: { title:"Our Story", head:"Built by farmers, powered by AI", mis:"Our Mission", vis:"Our Vision", team:"Our Team" }, cont: { title:"Get In Touch", head:"Talk to an expert.", sub:"Our agronomists are available 7 days a week." }, pred: { title:"Smart AI Crop Disease Prediction", sub:"Drag & drop a crop image get instant AI disease detection", drag:"Drag & Drop crop photo", btn:"Analyze Crop Health", demo:"Demo Analysis", res:"Analysis Complete", dis:"Disease", yld:"Yield", irr:"Irrigation", stat:"Status", health:"Health Score", reset:"Analyze Another Crop" } },
@@ -150,7 +153,7 @@ function FarmerOnboarding({ t, onComplete }) {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/api/farmer/onboard", {
+      const res = await fetch(`${API_URL}/api/farmer/onboard`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({...f, totalAcres: parseInt(f.acres)||0, email:"demo@farmer.com"})
       });
@@ -205,7 +208,7 @@ export default function AgroAI() {
   const t = LANGS[lang];
 
   useEffect(() => {
-  fetch("http://localhost:5000/api/fields")
+  fetch(`${API_URL}/api/fields`)
     .then(res => res.json())
     .then(data => {
       console.log("Fields:", data);
@@ -362,7 +365,7 @@ function AuthPage({ mode, onLogin, onSwitch }) {
       setLoading(true);
       setErr("");
       try {
-        const res = await fetch(`http://localhost:5000/api/auth/google`, {
+        const res = await fetch(`${API_URL}/api/auth/google`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ credential: tokenResponse.access_token })
@@ -404,7 +407,7 @@ function AuthPage({ mode, onLogin, onSwitch }) {
   try {
     const endpoint = isLogin ? "login" : "register";
 
-    const res = await fetch(`http://localhost:5000/api/auth/${endpoint}`, {
+    const res = await fetch(`${API_URL}/api/auth/${endpoint}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -841,7 +844,7 @@ function CropPredictionTool({ t }) {
       fd.append("image", rawFile);
       fd.append("crop", type);
 
-      const res = await fetch("http://localhost:5000/api/predict", {
+      const res = await fetch(`${API_URL}/api/predict`, {
         method: "POST",
         body: fd
       });
@@ -1021,7 +1024,7 @@ function DashboardPage({ t, userProfile, chartData, activeChart, setActiveChart,
   const [fieldModal, setFieldModal] = useState(null);
   const [fields, setFields] = useState([]);
   useEffect(() => {
-  fetch("http://localhost:5000/api/fields")
+  fetch(`${API_URL}/api/fields`)
     .then(res => res.json())
     .then(data => {
       console.log("Fields:", data);
@@ -1384,7 +1387,7 @@ function ContactPage() {
     setSending(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/contact", {
+      const res = await fetch(`${API_URL}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
